@@ -12,7 +12,7 @@
 
 <meta name="theme-color" content="#070914">
 
-<title>NEON GATE | Ver.2.0</title>
+<title>NEON GATE | Ver.2.1</title>
 
 <style>
 
@@ -30,9 +30,7 @@ body{
 
  margin:0;background:radial-gradient(ellipse at top,#192442,#070914 65%);
 
- color:#eef7ff;font-family:system-ui,sans-serif;
-
- min-height:100vh;
+ color:#eef7ff;font-family:system-ui,sans-serif;min-height:100vh
 
 }
 
@@ -42,9 +40,7 @@ button{
 
  cursor:pointer;border:1px solid #42617f;border-radius:9px;
 
- background:#17243b;color:white;padding:12px 16px;
-
- font-weight:bold;
+ background:#17243b;color:white;padding:12px 16px;font-weight:bold
 
 }
 
@@ -56,7 +52,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 
  background:linear-gradient(110deg,#007fa9,#7435b6);
 
- border-color:var(--cyan);box-shadow:0 0 15px #00cfff33;
+ border-color:var(--cyan);box-shadow:0 0 15px #00cfff55
 
 }
 
@@ -70,9 +66,7 @@ header{text-align:center;padding:25px 10px 15px;border-bottom:1px solid #29415c}
 
  font-size:clamp(27px,7vw,39px);font-weight:1000;
 
- letter-spacing:5px;color:var(--cyan);
-
- text-shadow:0 0 20px #00dfff;
+ letter-spacing:5px;color:var(--cyan);text-shadow:0 0 20px #00dfff
 
 }
 
@@ -88,9 +82,7 @@ main{max-width:950px;margin:auto;padding:10px}
 
  background:#111a2bdd;border:1px solid #294766;
 
- border-radius:15px;padding:17px;margin:12px 0;
-
- box-shadow:0 8px 30px #0004;
+ border-radius:15px;padding:17px;margin:12px 0;box-shadow:0 8px 30px #0004
 
 }
 
@@ -98,13 +90,11 @@ h2{font-size:17px;color:var(--cyan);letter-spacing:1px}
 
 .hero{
 
- text-align:center;padding:35px 12px 25px;
+ text-align:center;padding:35px 12px 25px;border:1px solid #285a80;
 
- border:1px solid #285a80;border-radius:15px;
+ border-radius:15px;background:radial-gradient(ellipse at center,#24365b,#11142b 65%,#101020);
 
- background:radial-gradient(ellipse at center,#24365b,#11142b 65%,#101020);
-
- position:relative;overflow:hidden;
+ position:relative;overflow:hidden
 
 }
 
@@ -112,9 +102,9 @@ h2{font-size:17px;color:var(--cyan);letter-spacing:1px}
 
  content:"";position:absolute;inset:0;pointer-events:none;
 
- background:linear-gradient(115deg,transparent,#00eaff12,transparent);
+ background:linear-gradient(115deg,transparent,#00eaff22,transparent);
 
- animation:shine 5s infinite;
+ animation:shine 5s infinite
 
 }
 
@@ -146,11 +136,9 @@ h2{font-size:17px;color:var(--cyan);letter-spacing:1px}
 
 input,select,textarea{
 
- width:100%;padding:11px;margin:5px 0 13px;
+ width:100%;padding:11px;margin:5px 0 13px;background:#080f20;
 
- background:#080f20;color:white;border:1px solid #38516f;
-
- border-radius:8px;
+ color:white;border:1px solid #38516f;border-radius:8px
 
 }
 
@@ -162,15 +150,31 @@ label{font-size:12px;color:#b7cce4}
 
 .character-list{display:grid;gap:8px}
 
-.character-row{display:flex;align-items:center;gap:10px;border-bottom:1px solid #293b55;padding:9px 0}
+.character-row{
 
-.character-row img{width:48px;height:48px;object-fit:cover;border-radius:8px;background:#263650}
+ display:flex;align-items:center;gap:10px;
+
+ border-bottom:1px solid #293b55;padding:9px 0
+
+}
+
+.character-row img{
+
+ width:48px;height:48px;object-fit:cover;border-radius:8px;background:#263650
+
+}
 
 .character-row .info{flex:1;font-size:12px}
 
 .delete{background:#64263e;border-color:#a74d68;padding:8px}
 
-#results{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin-top:15px}
+#results{
+
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
+
+ gap:12px;margin-top:15px
+
+}
 
 .card{
 
@@ -178,7 +182,7 @@ label{font-size:12px;color:#b7cce4}
 
  border:1px solid #34506d;border-radius:12px;padding:9px;
 
- text-align:center;animation:cardIn .55s both;
+ text-align:center;animation:cardIn .55s both
 
 }
 
@@ -186,29 +190,41 @@ label{font-size:12px;color:#b7cce4}
 
 .card.UR{border-color:#ed55c5;box-shadow:0 0 18px #ff36c755}
 
-.card img{width:100%;height:145px;object-fit:cover;border-radius:8px;background:#24314b}
+.card img{
+
+ width:100%;height:145px;object-fit:cover;border-radius:8px;background:#24314b
+
+}
 
 .card h3{font-size:14px;margin:9px 0 4px}
 
 .card p{font-size:11px;color:#aabbd0;margin:5px 0}
 
-@keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes cardIn{
+
+ from{opacity:0;transform:translateY(20px) scale(.9)}
+
+ to{opacity:1;transform:none}
+
+}
 
 footer{text-align:center;color:#526b88;font-size:10px;padding:25px}
 
-/* SUMMON CINEMA */
+/* CINEMATIC GATE */
 
 #cinema{
 
  position:fixed;inset:0;z-index:50;display:none;
 
- background:#03050e;overflow:auto;
+ background:#02040b;overflow:auto
 
 }
 
 #cinema.active{display:flex;align-items:center;justify-content:center}
 
 .scene{
+
+ --energy:#00eaff;
 
  position:relative;width:100%;min-height:100dvh;
 
@@ -218,77 +234,67 @@ footer{text-align:center;color:#526b88;font-size:10px;padding:25px}
 
  overflow:hidden;
 
- background:radial-gradient(ellipse,#152a48,#050713 70%);
+ background:
+
+ radial-gradient(ellipse at center,#142d50 0%,#091326 42%,#02040b 78%);
+
+ isolation:isolate
 
 }
 
 .scene:before{
 
- content:"";position:absolute;width:70vw;height:70vw;max-width:520px;max-height:520px;
+ content:"";position:absolute;inset:-40%;
 
- border:2px solid #00ddff55;border-radius:50%;
+ background:conic-gradient(from 0deg,transparent 0 20%,#00eaff0c 25%,transparent 35% 60%,#00eaff12 70%,transparent 80%);
 
- box-shadow:0 0 35px #00dfff55,inset 0 0 50px #00dfff22;
-
- animation:portal 5s linear infinite;
+ animation:backgroundSpin 18s linear infinite;pointer-events:none;z-index:-1
 
 }
 
-.scene:after{
+@keyframes backgroundSpin{to{transform:rotate(360deg)}}
 
- content:"";position:absolute;width:48vw;height:48vw;max-width:360px;max-height:360px;
+.scene.goldScene{
 
- border:1px dashed #8fefff88;border-radius:50%;
+ --energy:#ffc857;
 
- animation:portal 12s linear infinite reverse;
+ background:radial-gradient(ellipse,#59401b 0%,#21180d 40%,#03050b 80%)
 
 }
 
-@keyframes portal{to{transform:rotate(360deg)}}
+.scene.purpleScene{
 
-.scene.goldScene{background:radial-gradient(ellipse,#63451c,#100d13 70%)}
+ --energy:#b779ff;
 
-.scene.goldScene:before{border-color:#ffcd57;box-shadow:0 0 65px #ffb52e,inset 0 0 50px #ffbd3522}
+ background:radial-gradient(ellipse,#382052 0%,#17102b 45%,#03050b 80%)
 
-.scene.purpleScene{background:radial-gradient(ellipse,#382052,#080714 70%)}
-
-.scene.purpleScene:before{border-color:#b779ff;box-shadow:0 0 60px #a66cff}
+}
 
 .scene.rainbowScene{
 
- background:radial-gradient(ellipse,#4b174c,#10102c 50%,#03050e);
+ --energy:#ff69d4;
 
- animation:rainbow 3s infinite alternate;
-
-}
-
-.scene.rainbowScene:before{
-
- border-color:#fff;box-shadow:0 0 90px #ff53db,0 0 150px #58dfff,inset 0 0 90px #ffb4ec;
-
- border-width:4px;
+ background:radial-gradient(ellipse,#4b174c,#10102c 50%,#03050e)
 
 }
 
-@keyframes rainbow{
+.scene.NScene,.scene.RScene{--energy:#00eaff}
 
- 0%{filter:hue-rotate(0deg)}
+.sceneContent{
 
- 100%{filter:hue-rotate(90deg)}
+ position:relative;z-index:5;width:100%;max-width:600px
 
 }
 
-.sceneContent{position:relative;z-index:2;width:100%;max-width:520px}
-
-.sceneLabel{font-size:11px;letter-spacing:5px;color:#a7c4e7}
+.sceneLabel{font-size:11px;letter-spacing:5px;color:#b4d9f7}
 
 .gateTitle{
 
  font-size:clamp(29px,8vw,54px);font-weight:1000;
 
- letter-spacing:5px;color:white;text-shadow:0 0 25px var(--cyan);
+ letter-spacing:5px;color:white;text-shadow:0 0 25px var(--energy);
 
- margin:15px 0;
+ margin:15px 0
 
 }
 
@@ -300,7 +306,7 @@ footer{text-align:center;color:#526b88;font-size:10px;padding:25px}
 
  background:linear-gradient(90deg,#ff6bcb,#fff,#70eaff,#ffe16c);
 
- background-clip:text;color:transparent;
+ background-clip:text;color:transparent
 
 }
 
@@ -308,35 +314,265 @@ footer{text-align:center;color:#526b88;font-size:10px;padding:25px}
 
 .sceneButton{margin-top:22px;min-width:190px}
 
-.revealImage{
+.progress{font-size:11px;color:#8faac9;margin-top:15px}
 
- width:min(62vw,270px);height:min(62vw,270px);
+.actionRow{
 
- object-fit:cover;border-radius:16px;
-
- border:2px solid #83eaff;
-
- box-shadow:0 0 30px #00dfff88;
-
- animation:reveal .8s cubic-bezier(.2,.8,.2,1) both;
-
- background:#18233c;
+ display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px
 
 }
 
-.goldScene .revealImage{border-color:#ffcf66;box-shadow:0 0 45px #ffc44c}
+.actionRow button{min-width:120px}
+
+/* LARGE PORTAL */
+
+.portalStage{
+
+ position:relative;width:min(76vw,350px);height:min(76vw,350px);
+
+ margin:12px auto 22px;display:grid;place-items:center;
+
+ filter:drop-shadow(0 0 18px var(--energy))
+
+}
+
+.portalRing{
+
+ position:absolute;border-radius:50%;border:2px solid var(--energy);
+
+ box-shadow:0 0 20px var(--energy),inset 0 0 18px var(--energy);
+
+}
+
+.portalRing.one{inset:5%;border-width:3px;animation:ringSpin 8s linear infinite}
+
+.portalRing.two{
+
+ inset:15%;border-style:dashed;border-width:2px;
+
+ animation:ringSpin 5s linear infinite reverse
+
+}
+
+.portalRing.three{
+
+ inset:25%;border-width:1px;border-style:double;
+
+ animation:ringPulse 2s ease-in-out infinite
+
+}
+
+.portalRing.four{
+
+ inset:34%;border:1px dotted #fff;
+
+ animation:ringSpin 12s linear infinite
+
+}
+
+.portalCore{
+
+ position:absolute;width:40%;height:40%;border-radius:50%;
+
+ background:radial-gradient(circle,#fff 0%,var(--energy) 12%,transparent 72%);
+
+ box-shadow:0 0 35px var(--energy),0 0 85px var(--energy);
+
+ animation:corePulse 1.5s ease-in-out infinite
+
+}
+
+.portalBeam{
+
+ position:absolute;width:2px;height:100%;
+
+ background:linear-gradient(transparent,var(--energy),#fff,var(--energy),transparent);
+
+ box-shadow:0 0 14px var(--energy);
+
+ animation:beamSpin 4s linear infinite
+
+}
+
+.portalBeam.b2{transform:rotate(60deg)}
+
+.portalBeam.b3{transform:rotate(120deg)}
+
+.portalBeam.b4{transform:rotate(30deg);opacity:.5}
+
+.portalStage:after{
+
+ content:"";position:absolute;inset:0;border-radius:50%;
+
+ background:conic-gradient(from 0deg,transparent,#fff8,transparent,#fff5,transparent);
+
+ mask:radial-gradient(circle,transparent 52%,#000 53%,#000 54%,transparent 55%);
+
+ animation:ringSpin 3s linear infinite
+
+}
+
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+
+@keyframes beamSpin{to{transform:rotate(360deg)}}
+
+@keyframes ringPulse{
+
+ 0%,100%{transform:scale(.94);opacity:.55}
+
+ 50%{transform:scale(1.07);opacity:1}
+
+}
+
+@keyframes corePulse{
+
+ 0%,100%{transform:scale(.65);opacity:.7}
+
+ 50%{transform:scale(1.25);opacity:1}
+
+}
+
+.gateCharge .portalStage{animation:chargeShake .3s infinite}
+
+.gateCharge .portalCore{animation:chargeCore .45s infinite}
+
+@keyframes chargeShake{
+
+ 0%,100%{transform:translate(0,0)}
+
+ 25%{transform:translate(2px,-2px)}
+
+ 50%{transform:translate(-2px,2px)}
+
+ 75%{transform:translate(2px,2px)}
+
+}
+
+@keyframes chargeCore{
+
+ 0%,100%{transform:scale(.55);filter:brightness(1)}
+
+ 50%{transform:scale(1.5);filter:brightness(2.5)}
+
+}
+
+/* OPENING BURST */
+
+.scene.opening{animation:sceneShake .12s 5}
+
+.scene.opening .portalStage{animation:portalBurst .9s ease-in forwards}
+
+.scene.opening .sceneContent{animation:contentFlash .9s ease-in forwards}
+
+@keyframes sceneShake{
+
+  0%,100%{transform:translateX(0)}
+
+  25%{transform:translateX(-5px)}
+
+  75%{transform:translateX(5px)}
+
+}
+
+@keyframes portalBurst{
+
+  0%{transform:scale(1);opacity:1}
+
+  55%{transform:scale(1.35);opacity:1}
+
+  100%{transform:scale(2.2);opacity:0}
+
+}
+
+@keyframes contentFlash{
+
+  0%,40%{filter:brightness(1)}
+
+  60%{filter:brightness(3)}
+
+  100%{filter:brightness(1)}
+
+}
+
+.flash{
+
+ position:fixed;inset:0;z-index:8;pointer-events:none;
+
+ background:white;opacity:0
+
+}
+
+.opening .flash{animation:flashBurst .9s ease-out}
+
+@keyframes flashBurst{
+
+ 0%,35%{opacity:0}
+
+ 50%{opacity:.95}
+
+ 100%{opacity:0}
+
+}
+
+.particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+
+.particle{
+
+ position:absolute;width:4px;height:4px;border-radius:50%;
+
+ background:var(--energy);box-shadow:0 0 12px var(--energy);
+
+ animation:particleFly var(--duration,2s) linear infinite;
+
+}
+
+@keyframes particleFly{
+
+ 0%{transform:translate3d(0,0,0) scale(.3);opacity:0}
+
+ 15%{opacity:1}
+
+ 100%{transform:translate3d(var(--dx),var(--dy),0) scale(0);opacity:0}
+
+}
+
+/* CHARACTER REVEAL */
+
+.revealPanel{
+
+ animation:revealPanel .8s cubic-bezier(.15,.8,.25,1) both
+
+}
+
+@keyframes revealPanel{
+
+ 0%{opacity:0;transform:scale(.65) rotateY(35deg);filter:brightness(3)}
+
+ 65%{opacity:1;transform:scale(1.07) rotateY(-5deg)}
+
+ 100%{opacity:1;transform:scale(1) rotateY(0);filter:brightness(1)}
+
+}
+
+.revealImage{
+
+ width:min(65vw,290px);height:min(65vw,290px);
+
+ object-fit:cover;border-radius:16px;border:2px solid var(--energy);
+
+ box-shadow:0 0 30px var(--energy),0 0 65px color-mix(in srgb,var(--energy),transparent 55%);
+
+ background:#18233c
+
+}
+
+.goldScene .revealImage{border-color:#ffcf66;box-shadow:0 0 45px #ffc44c,0 0 90px #ffc44c66}
 
 .purpleScene .revealImage{border-color:#c48aff;box-shadow:0 0 45px #a66cff}
 
-.rainbowScene .revealImage{border-color:white;box-shadow:0 0 55px #ff65d8,0 0 90px #42dfff}
+.rainbowScene .revealImage{
 
-@keyframes reveal{
-
- 0%{opacity:0;transform:scale(.3) rotate(-8deg);filter:brightness(4)}
-
- 70%{transform:scale(1.08) rotate(2deg)}
-
- 100%{opacity:1;transform:scale(1);filter:brightness(1)}
+ border-color:white;box-shadow:0 0 55px #ff65d8,0 0 90px #42dfff
 
 }
 
@@ -344,13 +580,13 @@ footer{text-align:center;color:#526b88;font-size:10px;padding:25px}
 
 .revealDesc{color:#b5c6dd;font-size:13px}
 
-.rarityLabel{font-size:18px;letter-spacing:5px;font-weight:900}
+.rarityLabel{font-size:20px;letter-spacing:7px;font-weight:1000}
 
-.progress{font-size:11px;color:#8faac9;margin-top:15px}
+.rarityLabel.UR{text-shadow:0 0 18px #ff63d3}
 
-.actionRow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.rarityLabel.SSR{text-shadow:0 0 18px #ffc857}
 
-.actionRow button{min-width:120px}
+.rarityLabel.SR{text-shadow:0 0 18px #a66cff}
 
 #cinema .summaryTitle{font-size:30px;letter-spacing:4px}
 
@@ -360,7 +596,7 @@ footer{text-align:center;color:#526b88;font-size:10px;padding:25px}
 
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
 
- gap:9px;width:100%;max-height:55dvh;overflow:auto;margin:17px 0;
+ gap:9px;width:100%;max-height:55dvh;overflow:auto;margin:17px 0
 
 }
 
@@ -368,9 +604,27 @@ footer{text-align:center;color:#526b88;font-size:10px;padding:25px}
 
 #cinema .summaryGrid .card{padding:6px}
 
-@media(min-width:600px){#cinema .summaryGrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:600px){
 
-@media(max-width:450px){.grid2{grid-template-columns:1fr}.panel{padding:13px}}
+ #cinema .summaryGrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+
+}
+
+@media(max-width:450px){
+
+ .grid2{grid-template-columns:1fr}
+
+ .panel{padding:13px}
+
+ .portalStage{width:min(82vw,320px);height:min(82vw,320px)}
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}
+
+}
 
 </style>
 
@@ -384,7 +638,7 @@ footer{text-align:center;color:#526b88;font-size:10px;padding:25px}
 
  <div class="subtitle">DIMENSIONAL CHARACTER SYSTEM</div>
 
- <div class="small">VERSION 2.0 / INFINITE SUMMON</div>
+ <div class="small">VERSION 2.1 / CINEMATIC GATE</div>
 
 </header>
 
@@ -524,7 +778,7 @@ footer{text-align:center;color:#526b88;font-size:10px;padding:25px}
 
  <button onclick="soundTest()">効果音テスト</button>
 
- <p class="small">BGMはブラウザ内で生成されます。召喚時に音声が再生されます。</p>
+ <p class="small">BGMはブラウザ内で生成されます。召喚時に効果音が再生されます。</p>
 
  <hr style="border-color:#294766;margin:20px 0">
 
@@ -539,6 +793,10 @@ footer{text-align:center;color:#526b88;font-size:10px;padding:25px}
 <div id="cinema">
 
  <div class="scene" id="scene">
+
+  <div class="flash"></div>
+
+  <div class="particles" id="particles"></div>
 
   <div class="sceneContent" id="sceneContent"></div>
 
@@ -568,17 +826,11 @@ let characters=DEFAULT_CHARACTERS.map(c=>({...c}));
 
 let rates={...DEFAULT_RATES};
 
-let queue=[];
+let queue=[],currentIndex=0,currentStage="idle";
 
-let currentIndex=0;
+let audioContext=null,bgOscillators=[],soundOn=false;
 
-let currentStage="idle";
-
-let audioContext=null;
-
-let bgOscillators=[];
-
-let soundOn=false;
+let gateTimer=null;
 
 function loadData(){
 
@@ -588,9 +840,21 @@ function loadData(){
 
   const r=localStorage.getItem("neonRates");
 
-  if(c){const parsed=JSON.parse(c);if(Array.isArray(parsed))characters=parsed}
+  if(c){
 
-  if(r){const parsed=JSON.parse(r);if(parsed&&typeof parsed==="object")rates={...DEFAULT_RATES,...parsed}}
+   const parsed=JSON.parse(c);
+
+   if(Array.isArray(parsed))characters=parsed;
+
+  }
+
+  if(r){
+
+   const parsed=JSON.parse(r);
+
+   if(parsed&&typeof parsed==="object")rates={...DEFAULT_RATES,...parsed};
+
+  }
 
  }catch(e){console.log("Load error",e)}
 
@@ -634,29 +898,17 @@ function renderCharacters(){
 
  characters.forEach((c,i)=>{
 
-  const row=document.createElement("div");
+  const row=document.createElement("div");row.className="character-row";
 
-  row.className="character-row";
+  const img=document.createElement("img");img.src=c.image||"";img.alt="";
 
-  const img=document.createElement("img");
+  const info=document.createElement("div");info.className="info";
 
-  img.src=c.image||"";
-
-  img.alt="";
-
-  const info=document.createElement("div");
-
-  info.className="info";
-
-  const name=document.createElement("b");
-
-  name.textContent=c.name;
+  const name=document.createElement("b");name.textContent=c.name;
 
   const detail=document.createElement("div");
 
-  detail.className=c.rarity;
-
-  detail.textContent=c.rarity+"　"+c.desc;
+  detail.className=c.rarity;detail.textContent=c.rarity+"　"+c.desc;
 
   info.append(name,detail);
 
@@ -736,21 +988,23 @@ function loadRates(){
 
 function saveRates(){
 
- const next={};let total=0;
+ const next={};let total=0,invalid=false;
 
  ["N","R","SR","SSR","UR"].forEach(r=>{
 
   const value=Number(document.getElementById("rate"+r).value);
 
-  if(!Number.isFinite(value)||value<0||value>100)total=-1000;
+  if(!Number.isFinite(value)||value<0||value>100)invalid=true;
 
   next[r]=value;total+=value;
 
  });
 
- if(total<0||Math.abs(total-100)>.001){
+ if(invalid||Math.abs(total-100)>.001){
 
-  document.getElementById("rateMessage").textContent="各確率は0〜100、合計100%にしてください。";return;
+  document.getElementById("rateMessage").textContent="各確率は0〜100、合計100%にしてください。";
+
+  return;
 
  }
 
@@ -788,9 +1042,7 @@ function chooseCharacter(){
 
  if(!total)return null;
 
- let roll=Math.random()*total;
-
- let rarity=available[0];
+ let roll=Math.random()*total,rarity=available[0];
 
  for(const r of available){
 
@@ -826,27 +1078,21 @@ function startSummon(count){
 
  if(!queue.length){alert("排出可能なキャラクターがいません。");return}
 
- currentIndex=0;
-
- currentStage="intro";
+ currentIndex=0;currentStage="intro";
 
  document.getElementById("results").innerHTML="";
 
  document.getElementById("resultMessage").textContent=count+"回召喚中...";
 
- openCinema();
-
- showIntro();
+ openCinema();showIntro();
 
 }
 
-function openCinema(){
-
- document.getElementById("cinema").classList.add("active");
-
-}
+function openCinema(){document.getElementById("cinema").classList.add("active")}
 
 function closeCinema(){
+
+ clearTimeout(gateTimer);
 
  document.getElementById("cinema").classList.remove("active");
 
@@ -854,9 +1100,9 @@ function closeCinema(){
 
  document.getElementById("sceneContent").innerHTML="";
 
- currentStage="idle";
+ document.getElementById("particles").innerHTML="";
 
- queue=[];currentIndex=0;
+ currentStage="idle";queue=[];currentIndex=0;
 
 }
 
@@ -866,11 +1112,85 @@ function setScene(rarity){
 
  scene.className="scene";
 
+ if(rarity==="N")scene.classList.add("NScene");
+
+ if(rarity==="R")scene.classList.add("RScene");
+
  if(rarity==="SR")scene.classList.add("purpleScene");
 
  if(rarity==="SSR")scene.classList.add("goldScene");
 
  if(rarity==="UR")scene.classList.add("rainbowScene");
+
+ createParticles(rarity);
+
+}
+
+function createParticles(rarity){
+
+ const box=document.getElementById("particles");
+
+ box.innerHTML="";
+
+ const colors={
+
+  N:["#a8eaff","#00eaff"],R:["#59d7ff","#ffffff"],
+
+  SR:["#b779ff","#e8caff"],SSR:["#ffc857","#fff2bd"],
+
+  UR:["#ff63d3","#70eaff","#ffe16c","#ffffff"]
+
+ };
+
+ const palette=colors[rarity]||colors.N;
+
+ for(let i=0;i<38;i++){
+
+  const p=document.createElement("i");p.className="particle";
+
+  p.style.left=Math.random()*100+"%";
+
+  p.style.top=Math.random()*100+"%";
+
+  p.style.background=palette[i%palette.length];
+
+  p.style.setProperty("--dx",(Math.random()-.5)*240+"px");
+
+  p.style.setProperty("--dy",(Math.random()-.5)*300+"px");
+
+  p.style.setProperty("--duration",(1.2+Math.random()*2.8)+"s");
+
+  p.style.animationDelay=(-Math.random()*3)+"s";
+
+  box.append(p);
+
+ }
+
+}
+
+function portalMarkup(){
+
+ return `<div class="portalStage">
+
+  <div class="portalRing one"></div>
+
+  <div class="portalRing two"></div>
+
+  <div class="portalRing three"></div>
+
+  <div class="portalRing four"></div>
+
+  <div class="portalBeam"></div>
+
+  <div class="portalBeam b2"></div>
+
+  <div class="portalBeam b3"></div>
+
+  <div class="portalBeam b4"></div>
+
+  <div class="portalCore"></div>
+
+ </div>`;
 
 }
 
@@ -878,27 +1198,109 @@ function showIntro(){
 
  setScene("N");
 
- document.getElementById("sceneContent").innerHTML=
+ const content=document.getElementById("sceneContent");
 
- `<div class="sceneLabel">NEON GATE / DIMENSIONAL SYSTEM</div>
+ content.innerHTML=`
 
- <div class="gateTitle">GATE ACTIVATION</div>
+  <div class="sceneLabel">NEON GATE / DIMENSIONAL SYSTEM</div>
 
- <p class="sceneText">次元ゲートを起動しています。<br>未知なる世界からの召喚を開始します。</p>
+  <div class="gateTitle">SYSTEM ONLINE</div>
 
- <button class="primary sceneButton" onclick="revealNext()">ゲートを開く</button>
+  ${portalMarkup()}
 
- <div class="progress">${queue.length} SUMMON${queue.length>1?"S":""}</div>`;
+  <p class="sceneText">次元ゲートの接続を確認。<br>未知なる世界へのアクセスを開始します。</p>
 
- playTone(220,.4);
+  <button class="primary sceneButton" onclick="beginGate()">召喚システム起動</button>
+
+  <div class="progress">${queue.length} SUMMON${queue.length>1?"S":""}</div>`;
+
+ playTone(180,.6,"sine",.08);
 
 }
 
-function revealNext(){
+function beginGate(){
 
- if(currentStage!=="intro"&&currentStage!=="reveal")return;
+ if(currentStage!=="intro")return;
+
+ currentStage="gate";
+
+ showGateSequence();
+
+}
+
+function showGateSequence(){
 
  if(currentIndex>=queue.length){showSummary();return}
+
+ currentStage="gate";
+
+ const c=queue[currentIndex];
+
+ setScene(c.rarity);
+
+ const scene=document.getElementById("scene");
+
+ scene.classList.add("gateCharge");
+
+ const content=document.getElementById("sceneContent");
+
+ const gateNames={N:"STANDARD GATE",R:"BLUE GATE",SR:"PHANTOM GATE",SSR:"GOLDEN GATE",UR:"DIMENSIONAL GATE"};
+
+ const descriptions={
+
+  N:"青いエネルギーが集束しています。",
+
+  R:"高密度エネルギーを検出。ゲートを展開します。",
+
+  SR:"空間に異常反応。高位ゲートが出現します。",
+
+  SSR:"極めて強い黄金反応。特別ゲートを確認。",
+
+  UR:"次元境界が崩壊。未知のエネルギーを検出。"
+
+ };
+
+ content.innerHTML=`
+
+  <div class="sceneLabel">DIMENSIONAL SUMMON / ${currentIndex+1} OF ${queue.length}</div>
+
+  <div class="gateTitle">${gateNames[c.rarity]}</div>
+
+  ${portalMarkup()}
+
+  <p class="sceneText">${descriptions[c.rarity]}<br>エネルギー充填完了。開放準備が整いました。</p>
+
+  <button class="primary sceneButton" onclick="openGate()">ゲートを開放する</button>
+
+  <div class="progress">${currentIndex+1} / ${queue.length}</div>
+
+  <div class="actionRow"><button onclick="showSummary()">演出スキップ</button></div>`;
+
+ playGateSound(c.rarity);
+
+}
+
+function openGate(){
+
+ if(currentStage!=="gate")return;
+
+ currentStage="opening";
+
+ const scene=document.getElementById("scene");
+
+ scene.classList.remove("gateCharge");
+
+ scene.classList.add("opening");
+
+ playOpenSound(queue[currentIndex].rarity);
+
+ gateTimer=setTimeout(()=>showCharacter(),900);
+
+}
+
+function showCharacter(){
+
+ if(currentStage!=="opening")return;
 
  currentStage="reveal";
 
@@ -907,6 +1309,20 @@ function revealNext(){
  setScene(c.rarity);
 
  const content=document.getElementById("sceneContent");
+
+ content.innerHTML="";
+
+ const label=document.createElement("div");
+
+ label.className="sceneLabel";
+
+ label.textContent="DIMENSIONAL SUMMON / "+(currentIndex+1);
+
+ const rarity=document.createElement("div");
+
+ rarity.className="rarityLabel "+c.rarity;rarity.textContent=c.rarity;
+
+ const panel=document.createElement("div");panel.className="revealPanel";
 
  const img=document.createElement("img");
 
@@ -920,16 +1336,6 @@ function revealNext(){
 
  );
 
- content.innerHTML="";
-
- const label=document.createElement("div");
-
- label.className="sceneLabel";label.textContent="DIMENSIONAL SUMMON / "+(currentIndex+1);
-
- const rarity=document.createElement("div");
-
- rarity.className="rarityLabel "+c.rarity;rarity.textContent=c.rarity;
-
  const name=document.createElement("h2");
 
  name.className="revealName";name.textContent=c.name;
@@ -938,19 +1344,15 @@ function revealNext(){
 
  desc.className="revealDesc";desc.textContent=c.desc||"";
 
+ panel.append(rarity,img,name,desc);
+
  const progress=document.createElement("div");
 
- progress.className="progress";
+ progress.className="progress";progress.textContent=(currentIndex+1)+" / "+queue.length;
 
- progress.textContent=(currentIndex+1)+" / "+queue.length;
+ const actions=document.createElement("div");actions.className="actionRow";
 
- const actions=document.createElement("div");
-
- actions.className="actionRow";
-
- const next=document.createElement("button");
-
- next.className="primary";
+ const next=document.createElement("button");next.className="primary";
 
  next.textContent=currentIndex===queue.length-1?"結果を見る":"次の召喚へ";
 
@@ -958,11 +1360,9 @@ function revealNext(){
 
  const skip=document.createElement("button");
 
- skip.textContent="演出スキップ";
+ skip.textContent="演出スキップ";skip.onclick=showSummary;
 
- skip.onclick=showSummary;
-
- content.append(label,rarity,img,name,desc,progress,actions);
+ content.append(label,panel,progress,actions);
 
  actions.append(next,skip);
 
@@ -978,11 +1378,13 @@ function advanceReveal(){
 
  if(currentIndex>=queue.length)showSummary();
 
- else revealNext();
+ else showGateSequence();
 
 }
 
 function showSummary(){
+
+ clearTimeout(gateTimer);
 
  currentStage="summary";
 
@@ -998,7 +1400,9 @@ function showSummary(){
 
  const count=document.createElement("p");
 
- count.className="summaryCount";count.textContent=queue.length+" CHARACTERS ACQUIRED";
+ count.className="summaryCount";
+
+ count.textContent=queue.length+" CHARACTERS ACQUIRED";
 
  const grid=document.createElement("div");grid.className="summaryGrid";
 
@@ -1006,13 +1410,11 @@ function showSummary(){
 
   const card=document.createElement("div");card.className="card "+c.rarity;
 
-  const img=document.createElement("img");img.src=c.image||"";
+  const img=document.createElement("img");img.src=c.image||"";img.alt=c.name;
 
-  img.alt=c.name;
+  const rarity=document.createElement("b");
 
-  const rarity=document.createElement("b");rarity.className=c.rarity;
-
-  rarity.textContent=c.rarity;
+  rarity.className=c.rarity;rarity.textContent=c.rarity;
 
   const name=document.createElement("h3");name.textContent=c.name;
 
@@ -1028,19 +1430,21 @@ function showSummary(){
 
  again.onclick=()=>{const n=queue.length;closeCinema();startSummon(n)};
 
- const finish=document.createElement("button");finish.textContent="ホームへ戻る";
+ const finish=document.createElement("button");
+
+ finish.textContent="ホームへ戻る";
 
  finish.onclick=()=>{
 
   document.getElementById("resultMessage").textContent=queue.length+"回召喚完了！";
 
-  renderLastResults(queue);
-
-  closeCinema();
+  renderLastResults(queue);closeCinema();
 
  };
 
- content.append(title,count,grid,actions);actions.append(again,finish);
+ content.append(title,count,grid,actions);
+
+ actions.append(again,finish);
 
  playTone(880,.3);
 
@@ -1058,7 +1462,9 @@ function renderLastResults(items){
 
   const img=document.createElement("img");img.src=c.image||"";img.alt=c.name;
 
-  const rarity=document.createElement("b");rarity.className=c.rarity;rarity.textContent=c.rarity;
+  const rarity=document.createElement("b");
+
+  rarity.className=c.rarity;rarity.textContent=c.rarity;
 
   const name=document.createElement("h3");name.textContent=c.name;
 
@@ -1070,9 +1476,11 @@ function renderLastResults(items){
 
 }
 
+/* SOUND */
+
 function getAudio(){
 
- if(!audioContext)audioContext=new (window.AudioContext||window.webkitAudioContext)();
+ if(!audioContext)audioContext=new(window.AudioContext||window.webkitAudioContext)();
 
  if(audioContext.state==="suspended")audioContext.resume();
 
@@ -1088,7 +1496,9 @@ function playTone(freq,duration,type="sine",volume=.07){
 
   const osc=ctx.createOscillator(),gain=ctx.createGain();
 
-  osc.type=type;osc.frequency.setValueAtTime(freq,ctx.currentTime);
+  osc.type=type;
+
+  osc.frequency.setValueAtTime(freq,ctx.currentTime);
 
   gain.gain.setValueAtTime(volume,ctx.currentTime);
 
@@ -1099,6 +1509,28 @@ function playTone(freq,duration,type="sine",volume=.07){
   osc.start();osc.stop(ctx.currentTime+duration);
 
  }catch(e){}
+
+}
+
+function playGateSound(r){
+
+ const base={N:220,R:280,SR:330,SSR:440,UR:550}[r]||220;
+
+ playTone(base,.65,"sine",.08);
+
+ setTimeout(()=>playTone(base*1.5,.7,"triangle",.055),180);
+
+}
+
+function playOpenSound(r){
+
+ const base={N:330,R:420,SR:520,SSR:660,UR:880}[r]||330;
+
+ playTone(base,.6,"sawtooth",.07);
+
+ setTimeout(()=>playTone(base*1.5,.65,"sine",.09),120);
+
+ setTimeout(()=>playTone(base*2,.8,"triangle",.08),260);
 
 }
 
@@ -1146,17 +1578,13 @@ function toggleSound(){
 
    const ctx=getAudio();
 
-   const osc=ctx.createOscillator();
-
-   const gain=ctx.createGain();
+   const osc=ctx.createOscillator(),gain=ctx.createGain();
 
    osc.type="sine";osc.frequency.value=55;
 
-   gain.gain.value=.012;
+   gain.gain.value=.012;osc.connect(gain);gain.connect(ctx.destination);
 
-   osc.connect(gain);gain.connect(ctx.destination);osc.start();
-
-   bgOscillators=[osc];
+   osc.start();bgOscillators=[osc];
 
   }catch(e){}
 
