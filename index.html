@@ -647,27 +647,56 @@ function showCharacter(){
 </style>
 
 <script>
-/* Ver.2.4 - keep existing game systems */
-const v24BaseBeginGate = beginGate;
-const v24BaseShowCharacter = showCharacter;
+
+<script>
+/* NEON GATE Ver.2.4 FIXED */
 
 function v24ResetEffects() {
   const stageEl = $("stage");
   const cinemaEl = $("cinema");
+
   stageEl.classList.remove(
     "v24-opening","v24-N","v24-R","v24-SR","v24-SSR","v24-UR"
   );
+
   cinemaEl.classList.remove(
     "v24-N","v24-R","v24-SR","v24-SSR","v24-UR"
   );
 }
 
 function beginGate() {
+  if (stage !== "intro") return;
+
   v24ResetEffects();
-  v24BaseBeginGate();
-  const rarity = queue[index].rarity;
-  $("stage").classList.add("v24-" + rarity);
-  $("cinema").classList.add("v24-" + rarity);
+
+  stage = "gate";
+
+  const r = queue[index].rarity;
+
+  setScene(r);
+
+  $("revealCard").style.display = "none";
+  $("stage").style.display = "grid";
+  $("stage").classList.remove("opening","urBurst");
+
+  $("stage").classList.add("v24-" + r);
+  $("cinema").classList.add("v24-" + r);
+
+  $("sceneTitle").textContent = ({
+    N:"GATE ONLINE",
+    R:"ENERGY SURGE",
+    SR:"ARCANE GATE",
+    SSR:"DIVINE GATE",
+    UR:"DIMENSIONAL OVERDRIVE"
+  })[r];
+
+  $("sceneDesc").textContent =
+    `${index+1} / ${queue.length} • ${r} CLASS SIGNATURE DETECTED`;
+
+  $("mainAction").textContent = "ゲートを解放する";
+  $("mainAction").onclick = openGate;
+
+  playGateSound(r);
 }
 
 function openGate() {
@@ -677,6 +706,7 @@ function openGate() {
   const r = c.rarity;
 
   stage = "opening";
+
   v24ResetEffects();
 
   $("stage").style.display = "grid";
@@ -705,17 +735,26 @@ function openGate() {
   $("sceneDesc").textContent = descriptions[r];
   $("mainAction").style.display = "none";
 
-  const delay = {N:1100,R:1500,SR:1900,SSR:2600,UR:3600}[r];
+  const delay = {
+    N:1100,
+    R:1500,
+    SR:1900,
+    SSR:2600,
+    UR:3600
+  }[r];
 
   if (r === "R") playTone(950,.5,"sawtooth",.08,.1);
+
   if (r === "SR") {
     playTone(660,.7,"sine",.1,.2);
     playTone(990,.8,"sine",.09,.5);
   }
+
   if (r === "SSR") {
     playTone(880,.9,"triangle",.13,.2);
     noiseBurst(.9,.2,1800);
   }
+
   if (r === "UR") {
     noiseBurst(1.5,.28,2600);
     playTone(1046,1.2,"sine",.15,.2);
@@ -727,9 +766,60 @@ function openGate() {
 }
 
 function showCharacter() {
-  v24BaseShowCharacter();
-  $("cinema").classList.add("v24-" + queue[index].rarity);
+  clearTimeout(timer);
+
+  const c = queue[index];
+  const r = c.rarity;
+
+  stage = "reveal";
+
+  $("stage").style.display = "none";
+  $("revealCard").style.display = "block";
+
+  const card = $("revealCard");
+  card.className = "v23-card v23-" + r;
+
+  $("rarityText").innerHTML =
+    `<span class="${r}">${r} ★ ${r==="UR"?"ULTIMATE RARITY":"RARITY"}</span>`;
+
+  $("resultImage").src = c.image || "";
+  $("resultImage").style.display = c.image ? "block" : "none";
+
+  $("resultName").textContent = c.name;
+  $("resultDesc").textContent = c.desc || "";
+
+  $("cinema").classList.remove(
+    "v23-flash","v23-UR","v23-SSR"
+  );
+
+  $("cinema").classList.add("v24-" + r);
+
+  if (r === "UR") $("cinema").classList.add("v23-UR");
+  if (r === "SSR") $("cinema").classList.add("v23-SSR");
+
+  void $("cinema").offsetWidth;
+  $("cinema").classList.add("v23-flash");
+
+  const titles = {
+    N:"CARD ACQUIRED",
+    R:"RARE CARD RELEASE",
+    SR:"SPECIAL CARD RELEASE",
+    SSR:"LEGENDARY CARD RELEASE",
+    UR:"ULTIMATE DIMENSIONAL CARD"
+  };
+
+  $("sceneTitle").textContent = titles[r];
+  $("sceneDesc").textContent = `${index+1} / ${queue.length} • ${r} CLASS`;
+
+  $("mainAction").style.display = "inline-block";
+  $("mainAction").textContent =
+    index === queue.length-1 ? "結果を見る" : "次の召喚へ";
+
+  $("mainAction").onclick = advanceReveal;
+
+  playRaritySound(r);
 }
+</script>
 </script>
 </body>
 </html>
