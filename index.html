@@ -548,5 +548,188 @@ function showCharacter(){
 }
 
 </script>
+<style>
+/* NEON GATE Ver.2.4 - SUMMON CINEMA */
+
+#cinema.v24-N {background:radial-gradient(ellipse at center,#23364b,#050914 75%)}
+#cinema.v24-R {background:radial-gradient(ellipse at center,#075078,#030817 75%)}
+#cinema.v24-SR {background:radial-gradient(ellipse at center,#542477,#100820 65%,#030611)}
+#cinema.v24-SSR {background:radial-gradient(ellipse at center,#8b5b19,#291509 48%,#030611 85%)}
+#cinema.v24-UR {
+  background:
+    radial-gradient(ellipse at 50% 45%,#8d45d8 0%,#283a91 28%,#090d32 58%,#02030d 100%);
+  animation:v24Cosmos 5s ease-in-out infinite alternate;
+}
+
+#stage.v24-opening {overflow:visible}
+#stage.v24-opening .space {animation:v24Space 1.5s ease-in-out infinite alternate}
+#stage.v24-opening .ring {animation-duration:1.1s!important}
+#stage.v24-opening .particles {opacity:1;animation-duration:2s}
+#stage.v24-opening .beam {opacity:1;transform:scaleY(1);width:18%;filter:blur(13px)}
+
+#stage.v24-opening:before {
+  content:"";
+  position:absolute;
+  inset:-12%;
+  border-radius:50%;
+  border:3px solid var(--v24-color,#5beaff);
+  box-shadow:0 0 20px var(--v24-color),inset 0 0 35px var(--v24-color);
+  animation:v24Portal 1.5s ease-out infinite;
+  pointer-events:none;
+}
+#stage.v24-opening:after {
+  content:"";
+  position:absolute;
+  inset:-25%;
+  border-radius:50%;
+  background:repeating-conic-gradient(
+    from 0deg,
+    transparent 0deg 8deg,
+    var(--v24-ray,#55eaff) 8.5deg 9deg,
+    transparent 10deg 18deg
+  );
+  mask:radial-gradient(circle,transparent 30%,black 65%,transparent 75%);
+  opacity:.75;
+  animation:v24Rays 4s linear infinite;
+  pointer-events:none;
+}
+
+#stage.v24-N {--v24-color:#9bbbd2;--v24-ray:#9bbbd2}
+#stage.v24-R {--v24-color:#55eaff;--v24-ray:#55eaff}
+#stage.v24-SR {--v24-color:#c18aff;--v24-ray:#d6a0ff}
+#stage.v24-SSR {--v24-color:#ffd36a;--v24-ray:#fff0a0}
+#stage.v24-UR {--v24-color:#fff;--v24-ray:#ff8aff}
+
+#stage.v24-opening[data-rarity="R"]:after {
+  background:repeating-conic-gradient(transparent 0deg 12deg,#8df5ff 12.5deg 13deg,transparent 14deg 25deg);
+  animation:v24Rays .6s linear infinite;
+}
+#stage.v24-opening[data-rarity="SR"]:before {border-style:double;border-width:8px}
+#stage.v24-opening[data-rarity="SSR"]:before {
+  inset:-20%;border-width:8px;
+  box-shadow:0 0 45px #ffd36a,inset 0 0 45px #ffd36a;
+  animation:v24Portal .8s ease-out infinite;
+}
+#stage.v24-opening[data-rarity="UR"]:before {
+  inset:-28%;border:8px double white;
+  box-shadow:0 0 35px white,0 0 90px #b75cff,0 0 140px #43eaff,inset 0 0 70px #fff;
+  animation:v24Portal .65s ease-out infinite;
+}
+#stage.v24-opening[data-rarity="UR"]:after {
+  opacity:1;
+  background:repeating-conic-gradient(
+    #ff5c9a 0deg 3deg,#ffe77b 4deg 7deg,#65ffd1 8deg 11deg,
+    #57caff 12deg 15deg,#bd79ff 16deg 19deg
+  );
+  mask:radial-gradient(circle,transparent 25%,black 65%,transparent 78%);
+  animation:v24Rays 1.8s linear infinite;
+}
+#stage.v24-opening[data-rarity="SSR"] .core,
+#stage.v24-opening[data-rarity="UR"] .core {
+  animation:v24Core .45s ease-in-out infinite alternate;
+}
+
+@keyframes v24Portal {
+  0% {transform:scale(.65) rotate(0deg);opacity:0}
+  45% {opacity:1}
+  100% {transform:scale(1.2) rotate(90deg);opacity:0}
+}
+@keyframes v24Rays {to{transform:rotate(360deg)}}
+@keyframes v24Space {to{filter:brightness(2.2) saturate(1.7)}}
+@keyframes v24Core {to{transform:scale(2.1);filter:brightness(2.5)}}
+@keyframes v24Cosmos {to{filter:hue-rotate(35deg) brightness(1.3)}}
+
+@media(prefers-reduced-motion:reduce) {
+  #stage.v24-opening:before,
+  #stage.v24-opening:after,
+  #cinema.v24-UR {animation-duration:3s}
+}
+</style>
+
+<script>
+/* Ver.2.4 - keep existing game systems */
+const v24BaseBeginGate = beginGate;
+const v24BaseShowCharacter = showCharacter;
+
+function v24ResetEffects() {
+  const stageEl = $("stage");
+  const cinemaEl = $("cinema");
+  stageEl.classList.remove(
+    "v24-opening","v24-N","v24-R","v24-SR","v24-SSR","v24-UR"
+  );
+  cinemaEl.classList.remove(
+    "v24-N","v24-R","v24-SR","v24-SSR","v24-UR"
+  );
+}
+
+function beginGate() {
+  v24ResetEffects();
+  v24BaseBeginGate();
+  const rarity = queue[index].rarity;
+  $("stage").classList.add("v24-" + rarity);
+  $("cinema").classList.add("v24-" + rarity);
+}
+
+function openGate() {
+  if (stage !== "gate") return;
+
+  const c = queue[index];
+  const r = c.rarity;
+
+  stage = "opening";
+  v24ResetEffects();
+
+  $("stage").style.display = "grid";
+  $("stage").classList.add("v24-" + r, "v24-opening");
+  $("cinema").classList.add("v24-" + r);
+
+  playOpenSound(r);
+
+  const titles = {
+    N:"GATE RELEASE",
+    R:"ENERGY BREAKTHROUGH",
+    SR:"ARCANE AWAKENING",
+    SSR:"DIVINE DESTRUCTION",
+    UR:"DIMENSIONAL OVERDRIVE"
+  };
+
+  const descriptions = {
+    N:"A SMALL LIGHT IS BORN",
+    R:"LIGHTNING ENERGY UNLEASHED",
+    SR:"ANCIENT MAGIC ACTIVATED",
+    SSR:"DIVINE POWER DESCENDS",
+    UR:"THE BOUNDARIES OF REALITY ARE COLLAPSING"
+  };
+
+  $("sceneTitle").textContent = titles[r];
+  $("sceneDesc").textContent = descriptions[r];
+  $("mainAction").style.display = "none";
+
+  const delay = {N:1100,R:1500,SR:1900,SSR:2600,UR:3600}[r];
+
+  if (r === "R") playTone(950,.5,"sawtooth",.08,.1);
+  if (r === "SR") {
+    playTone(660,.7,"sine",.1,.2);
+    playTone(990,.8,"sine",.09,.5);
+  }
+  if (r === "SSR") {
+    playTone(880,.9,"triangle",.13,.2);
+    noiseBurst(.9,.2,1800);
+  }
+  if (r === "UR") {
+    noiseBurst(1.5,.28,2600);
+    playTone(1046,1.2,"sine",.15,.2);
+    playTone(1568,1.3,"sine",.13,.6);
+    playTone(2093,1.4,"sine",.1,1);
+  }
+
+  timer = setTimeout(() => showCharacter(), delay);
+}
+
+function showCharacter() {
+  v24BaseShowCharacter();
+  $("cinema").classList.add("v24-" + queue[index].rarity);
+}
+</script>
 </body>
 </html>
