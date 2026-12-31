@@ -708,9 +708,10 @@ function openGate() {
 
   v24ResetEffects();
 
-  $("stage").style.display = "grid";
-  $("stage").classList.add("v24-" + r, "v24-opening");
-  $("cinema").classList.add("v24-" + r);
+ $("stage").style.display = "grid";
+$("stage").dataset.rarity = r;
+$("stage").classList.add("v24-" + r, "v24-opening");
+$("cinema").classList.add("v24-" + r);
 
   playOpenSound(r);
 
